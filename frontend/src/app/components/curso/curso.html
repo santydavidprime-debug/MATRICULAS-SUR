@@ -1,51 +1,95 @@
 <div class="row">
-    <div class="col-md-4">
-     <div class="card">
-            <div class="card-body">
-                <form >
-                    <input type="hidden" name="idCurso" >
-                    <div class="form-group">
-                        <input type="text" class="form-control" placeholder="Curso"  name="nombreCurso" >
-                    </div>
-                    <div class="form-group">
-                        <input type="text" class="form-control" placeholder="Descripción"  name="descripcionCurso">
-                    </div>
-                    <div class="form-group ">
-                        <input type="text" class="form-control" placeholder="Estado"  name="estadoCurso" >
-                    </div>
-                    <div class="form-group">
-                     <button class="btn btn-primary mr-2 btn-sm" > Clean</button>
-                    <button class="btn btn-secondary btn-sm">Save</button>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
-    <div class="col-md-8">
-        <table class="table table-striped">
-            <thead>
-                <tr>
-                    <td>Curso</td>
-                    <td>Descripción</td>
-                    <td>Estado</td>
-                    <td>Operations</td>
-                </tr>
-            </thead>
-            <tbody>
-                <tr *ngFor="let curso of cursoService.Cursos">
+  <div class="col-md-4">
+    <div class="card">
+      <div class="card-body">
 
-                    <td>{{curso.nombreCurso}}</td>
-                    <td>{{curso.descripcionCurso}}</td>
-                    <td>{{curso.estadoCurso}}</td>
-                    <td>
-                        <button class="btn btn-secondary btn-sm"  >
-                            <i class="material-symbols-outlined" >
-                                edit</i></button>
-                        <button class="btn btn-danger btn-sm"  >
-                            <i class="material-symbols-outlined" >delete</i></button>
-                    </td>
-                </tr>
-            </tbody>
-        </table>
+        <!-- ✅ FORM CORREGIDO -->
+        <form #form="ngForm" (ngSubmit)="addCurso(form)">
+
+          <input type="hidden" name="idCurso">
+
+          <div class="form-group">
+            <input
+              type="text"
+              class="form-control"
+              placeholder="Curso"
+              name="nombreCurso"
+              [(ngModel)]="cursoService.selectedCurso.nombreCurso"
+              required>
+          </div>
+
+          <div class="form-group">
+            <input
+              type="text"
+              class="form-control"
+              placeholder="Descripción"
+              name="descripcionCurso"
+              [(ngModel)]="cursoService.selectedCurso.descripcionCurso"
+              required>
+          </div>
+
+          <div class="form-group">
+            <input
+              type="text"
+              class="form-control"
+              placeholder="Estado"
+              name="estadoCurso"
+              [(ngModel)]="cursoService.selectedCurso.estadoCurso"
+              required>
+          </div>
+
+          <div class="form-group">
+            <button type="button"
+              class="btn btn-primary mr-2 btn-sm"
+              (click)="form.reset()">
+              Clean
+            </button>
+
+            <!-- ✅ IMPORTANTE type="submit" -->
+            <button type="submit"
+              class="btn btn-secondary btn-sm">
+              Save
+            </button>
+          </div>
+
+        </form>
+      </div>
     </div>
+  </div>
+
+  <div class="col-md-8">
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <td>Curso</td>
+          <td>Descripción</td>
+          <td>Estado</td>
+          <td>Operations</td>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let curso of cursoService.Cursos">
+
+          <td>{{curso.nombreCurso}}</td>
+          <td>{{curso.descripcionCurso}}</td>
+          <td>{{curso.estadoCurso}}</td>
+
+          <td>
+            <button class="btn btn-secondary btn-sm"
+              (click)="editCurso(curso)">
+              <i class="material-symbols-outlined">edit</i>
+            </button>
+
+            <!-- ❗ Tenías mal escrito deletecurso -->
+            <button class="btn btn-danger btn-sm"
+              (click)="deleteCurso(curso.idCurso!.toString())">
+              <i class="material-symbols-outlined">delete</i>
+            </button>
+          </td>
+
+        </tr>
+      </tbody>
+    </table>
+  </div>
 </div>
